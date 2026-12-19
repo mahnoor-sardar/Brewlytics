@@ -4,13 +4,17 @@ import { ContactShadows, Environment, Lightformer, OrbitControls } from '@react-
 import * as THREE from 'three';
 import { ChevronDown, ChevronUp, Pause, Play, RotateCcw } from 'lucide-react';
 import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
-import type { BranchData } from '../types';
+import { formatHour, formatPkrCompact } from '../utils/formatters';
+import type { HourlySaleItem, LocationItem } from '../types';
 
 interface CoffeeMachine3DProps {
-  branch: BranchData;
+  selectedLocation: LocationItem | null;
+  peakHourItem: HourlySaleItem | null;
+  totalRecords: number;
+  currency: string;
   autoRotate: boolean;
   onToggleAutoRotate: () => void;
-  onCycleBranch: (dir: 1 | -1) => void;
+  onCycleCity: (dir: 1 | -1) => void;
 }
 
 class CanvasErrorBoundary extends Component<
@@ -530,10 +534,13 @@ function ArtisanEspressoMachine() {
 }
 
 export const CoffeeMachine3D: React.FC<CoffeeMachine3DProps> = ({
-  branch,
+  selectedLocation,
+  peakHourItem,
+  totalRecords,
+  currency,
   autoRotate,
   onToggleAutoRotate,
-  onCycleBranch,
+  onCycleCity,
 }) => {
   const controlsRef = useRef<OrbitControlsImpl | null>(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -547,7 +554,9 @@ export const CoffeeMachine3D: React.FC<CoffeeMachine3DProps> = ({
       {/* Top Centered Status Pill (matching 'Roasting' badge in reference) */}
       <div className="pointer-events-none relative z-20 flex items-center justify-center pt-1">
         <div className="walnut-pill pointer-events-auto flex items-center gap-2.5 rounded-lg px-4 py-1.5 text-xs tracking-wide text-[#F0E6D5]">
-          <span className="font-medium text-[#E8DCC8]">Live Extraction</span>
+          <span className="font-medium text-[#E8DCC8]">
+            {totalRecords > 0 ? `${(totalRecords / 1000).toFixed(0)}K Live Orders` : 'Live Extraction'}
+          </span>
           <span className="relative flex h-3.5 w-3.5 items-center justify-center">
             <span className="animate-slow-spin h-3.5 w-3.5 rounded-full border border-dashed border-[#C6A46A]/85" />
             <span className="absolute h-1 w-1 rounded-full bg-[#C6A46A]" />
@@ -670,12 +679,12 @@ export const CoffeeMachine3D: React.FC<CoffeeMachine3DProps> = ({
         </CanvasErrorBoundary>
       </div>
 
-      {/* Right-Middle Floating Callout (positioned clear of the right-edge branch switcher) */}
+      {/* Right-Middle Floating Callout (positioned clear of the right-edge city switcher) */}
       <div className="pointer-events-none absolute right-10 top-[46%] z-20 hidden sm:block">
         <div className="text-right">
           <p className="text-[11px] font-normal tracking-wide text-[#B9AA96]">Peak sales hour</p>
           <p className="mt-0.5 text-sm font-semibold tracking-tight text-[#F0E6D5]">
-            {branch.peakHour}
+            {peakHourItem ? formatHour(peakHourItem.hour) : '—'}
           </p>
         </div>
         <div className="mt-1.5 flex items-center justify-end gap-1.5">
@@ -684,24 +693,24 @@ export const CoffeeMachine3D: React.FC<CoffeeMachine3DProps> = ({
         </div>
       </div>
 
-      {/* Right-Edge Vertical Branch Switcher Control (matching reference '^ v' pill) */}
+      {/* Right-Edge Vertical City Switcher Control (matching reference '^ v' pill) */}
       <div className="absolute right-0 top-[34%] z-20 flex flex-col items-center">
         <div className="h-12 w-[1px] bg-gradient-to-b from-transparent to-[#D2B991]/25" />
         <div className="my-1 flex flex-col items-center gap-0.5 rounded-full border border-[#D2B991]/25 bg-[#2A241F]/90 p-1 shadow-lg backdrop-blur-sm">
           <button
             type="button"
-            onClick={() => onCycleBranch(-1)}
-            title="Previous branch"
-            aria-label="Previous branch"
+            onClick={() => onCycleCity(-1)}
+            title="Previous city"
+            aria-label="Previous city"
             className="flex h-5 w-5 items-center justify-center rounded-full text-[#B9AA96] transition hover:bg-[#393027] hover:text-[#F0E6D5]"
           >
             <ChevronUp className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
-            onClick={() => onCycleBranch(1)}
-            title="Next branch"
-            aria-label="Next branch"
+            onClick={() => onCycleCity(1)}
+            title="Next city"
+            aria-label="Next city"
             className="flex h-5 w-5 items-center justify-center rounded-full text-[#B9AA96] transition hover:bg-[#393027] hover:text-[#F0E6D5]"
           >
             <ChevronDown className="h-3.5 w-3.5" />
@@ -714,13 +723,17 @@ export const CoffeeMachine3D: React.FC<CoffeeMachine3DProps> = ({
       <div className="pointer-events-none relative z-20 flex items-end justify-between px-1 pb-2">
         <div className="space-y-2">
           <div>
-            <p className="text-[11px] text-[#B9AA96]">Selected branch</p>
-            <p className="text-xs font-semibold text-[#F0E6D5]">{branch.name}</p>
+            <p className="text-[11px] text-[#B9AA96]">Selected city</p>
+            <p className="text-xs font-semibold text-[#F0E6D5]">
+              {selectedLocation ? selectedLocation.city : '—'}
+            </p>
           </div>
           <div className="inline-block rounded-xl border border-[#D2B991]/25 bg-[#26211D]/85 px-3.5 py-2 backdrop-blur-sm">
-            <p className="text-[10px] uppercase tracking-wider text-[#B9AA96]">Daily sales</p>
+            <p className="text-[10px] uppercase tracking-wider text-[#B9AA96]">
+              {selectedLocation ? `Share · ${selectedLocation.revenue_percentage.toFixed(1)}%` : 'City revenue'}
+            </p>
             <p className="mt-0.5 text-sm font-semibold text-[#F0E6D5]">
-              ${branch.dailySales.toLocaleString()}
+              {selectedLocation ? formatPkrCompact(selectedLocation.revenue, currency) : '—'}
             </p>
           </div>
         </div>

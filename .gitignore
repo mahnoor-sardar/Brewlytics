@@ -15,6 +15,7 @@ dist/
 # Dataset files
 Dataset/raw/
 Dataset/processed/
+Dataset/synthetic/
 
 # IDE and operating system
 .vscode/

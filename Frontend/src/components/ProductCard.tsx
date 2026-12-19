@@ -1,128 +1,204 @@
-import React from 'react';
-import { Check, TrendingUp } from 'lucide-react';
-import type { ProductPerformanceItem } from '../types';
+import React, { useState } from 'react';
+import { formatPkrCompact } from '../utils/formatters';
+import { EmptyDataState } from './StateFeedback';
+import type { ProductQuantityItem, ProductRevenueItem } from '../types';
 
 interface ProductCardProps {
-  products: ProductPerformanceItem[];
+  topByRevenue: ProductRevenueItem[];
+  topByQuantity: ProductQuantityItem[];
+  currency: string;
   onViewAllProducts: () => void;
 }
 
 /**
- * Rich coffee-textured square thumbnail tiles matching the AURA ROAST 'Bean variety log' aesthetic
+ * Maps each real API product name to its dedicated studio product photograph.
+ * Every product has its own unique photograph stored locally in /public/images/products/.
  */
-export const CoffeeProductThumb: React.FC<{ variant: ProductPerformanceItem['thumbnailVariant'] }> = ({
-  variant,
-}) => {
-  const palette: Record<
-    ProductPerformanceItem['thumbnailVariant'],
-    { bg: string; ring: string; center: string; swirl: string }
-  > = {
-    latte: { bg: '#3E2B1E', ring: '#C6A46A', center: '#DFC7A5', swirl: '#8B5E3C' },
-    cappuccino: { bg: '#352419', ring: '#B99262', center: '#EADAC4', swirl: '#734B2D' },
-    americano: { bg: '#241812', ring: '#8C623E', center: '#3B2316', swirl: '#A97951' },
-    espresso: { bg: '#1D130E', ring: '#C6A46A', center: '#4B2A17', swirl: '#C69255' },
-    mocha: { bg: '#2C1B16', ring: '#A97951', center: '#583426', swirl: '#D7B996' },
-    coldbrew: { bg: '#1F1B18', ring: '#78846F', center: '#36271D', swirl: '#B9AA96' },
-    flatwhite: { bg: '#37281D', ring: '#C6A46A', center: '#E5D4BD', swirl: '#9E7149' },
-  };
+const PRODUCT_IMAGE_MAP: Record<string, string> = {
+  latte: '/images/products/latte.jpg',
+  cappuccino: '/images/products/cappuccino.jpg',
+  'iced latte': '/images/products/iced-latte.jpg',
+  'cold coffee': '/images/products/cold-coffee.jpg',
+  mocha: '/images/products/mocha.jpg',
+  americano: '/images/products/americano.jpg',
+  'doodh patti': '/images/products/doodh-patti.jpg',
+  'chicken sandwich': '/images/products/chicken-sandwich.jpg',
+  'karak chai': '/images/products/karak-chai.jpg',
+  'chocolate brownie': '/images/products/chocolate-brownie.jpg',
+  croissant: '/images/products/croissant.jpg',
+};
 
-  const c = palette[variant];
+function getProductInitials(name: string): string {
+  const words = name.trim().split(/\s+/).filter(Boolean);
+  if (words.length >= 2) {
+    return `${words[0][0]}${words[1][0]}`.toUpperCase();
+  }
+  return name.slice(0, 2).toUpperCase();
+}
+
+/**
+ * Square studio product photography thumbnail matching Brewlytics espresso & gold theme,
+ * with graceful monogram fallback if an image fails to load.
+ */
+export const CoffeeProductThumb: React.FC<{ productName: string }> = ({ productName }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+  const normalized = productName.trim().toLowerCase();
+  const imageSrc = PRODUCT_IMAGE_MAP[normalized];
 
   return (
-    <div
-      className="relative flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-[#D2B991]/25 shadow-inner"
-      style={{
-        background: `radial-gradient(circle at 35% 30%, ${c.bg}, #16110D 95%)`,
-      }}
-    >
-      <svg viewBox="0 0 44 44" className="h-full w-full">
-        {/* Subtle coffee bean cluster texture + latte rosette */}
-        <circle cx="22" cy="22" r="15" fill={c.center} fillOpacity="0.18" stroke={c.ring} strokeOpacity="0.55" strokeWidth="1" />
-        <circle cx="22" cy="22" r="10.5" fill={c.center} fillOpacity="0.88" />
-        <path
-          d="M15 22 C18 16, 26 16, 29 22 C26 27, 18 27, 15 22 Z"
-          fill={c.swirl}
-          fillOpacity="0.55"
-        />
-        <path
-          d="M22 14 C23.8 18.5, 20.2 25.5, 22 30"
-          stroke="#24160E"
-          strokeWidth="1.4"
-          strokeLinecap="round"
-          fill="none"
-          opacity="0.7"
-        />
-      </svg>
+    <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#D2B991]/28 bg-[#1B1714] shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)]">
+      {imageSrc && !imgFailed ? (
+        <>
+          <img
+            src={imageSrc}
+            alt={productName}
+            loading="lazy"
+            decoding="async"
+            onError={() => setImgFailed(true)}
+            className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
+          />
+          {/* Subtle warm rim vignette so photos integrate seamlessly into dark walnut cards */}
+          <div className="pointer-events-none absolute inset-0 rounded-xl ring-1 ring-inset ring-[#F0E6D5]/10" />
+        </>
+      ) : (
+        <div
+          aria-label={productName}
+          className="flex h-full w-full items-center justify-center bg-gradient-to-br from-[#393027] to-[#1D1916] font-display text-xs font-semibold tracking-wider text-[#C6A46A]"
+        >
+          {getProductInitials(productName)}
+        </div>
+      )}
     </div>
   );
 };
 
-export const ProductCard: React.FC<ProductCardProps> = ({ products, onViewAllProducts }) => {
+export const ProductCard: React.FC<ProductCardProps> = ({
+  topByRevenue,
+  topByQuantity,
+  currency,
+  onViewAllProducts,
+}) => {
+  const [mode, setMode] = useState<'revenue' | 'quantity'>('revenue');
+
+  const maxRev = topByRevenue[0]?.revenue ?? 1;
+  const maxQty = topByQuantity[0]?.quantity_sold ?? 1;
+  const hasItems = mode === 'revenue' ? topByRevenue.length > 0 : topByQuantity.length > 0;
+
   return (
     <section className="card-luxury flex flex-col overflow-hidden rounded-[22px]">
-      {/* Signature Dark Walnut Wood-Grain Header Bar (matches 'Bean variety log') */}
-      <div className="wood-header flex items-center justify-between px-5 py-3.5">
-        <h2 className="font-display text-[20px] font-medium tracking-tight text-[#F0E6D5]">
-          Product Performance
-        </h2>
+      {/* Signature Dark Walnut Wood-Grain Header Bar */}
+      <div className="wood-header flex items-center justify-between gap-2 px-5 py-3.5">
         <button
           type="button"
           onClick={onViewAllProducts}
-          className="rounded-full border border-[#D2B991]/22 bg-[#1D1916]/85 px-3 py-1 text-[11px] font-medium text-[#E5D8C3] transition hover:border-[#C6A46A]/50 hover:text-[#C6A46A]"
+          className="font-display text-[20px] font-medium tracking-tight text-[#F0E6D5] transition hover:text-[#C6A46A]"
         >
-          {products.length} top items
+          Product Performance
         </button>
+
+        <div className="flex items-center rounded-full border border-[#D2B991]/22 bg-[#1D1916]/85 p-0.5 text-[10px] font-medium">
+          <button
+            type="button"
+            onClick={() => setMode('revenue')}
+            className={`rounded-full px-2.5 py-0.5 transition ${
+              mode === 'revenue'
+                ? 'bg-[#393027] text-[#C6A46A]'
+                : 'text-[#B9AA96] hover:text-[#F0E6D5]'
+            }`}
+          >
+            Revenue
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode('quantity')}
+            className={`rounded-full px-2.5 py-0.5 transition ${
+              mode === 'quantity'
+                ? 'bg-[#393027] text-[#C6A46A]'
+                : 'text-[#B9AA96] hover:text-[#F0E6D5]'
+            }`}
+          >
+            Quantity
+          </button>
+        </div>
       </div>
 
-      {/* Product List */}
-      <div className="flex flex-1 flex-col justify-between divide-y divide-[#D2B991]/10 px-5 py-2.5">
-        {products.map((product) => (
-          <div
-            key={product.id}
-            onClick={onViewAllProducts}
-            role="button"
-            tabIndex={0}
-            onKeyDown={(e) => e.key === 'Enter' && onViewAllProducts()}
-            className="group flex cursor-pointer items-center justify-between gap-3 py-2 transition first:pt-1 last:pb-1 hover:translate-x-0.5"
-          >
-            <div className="flex min-w-0 items-center gap-3.5">
-              <CoffeeProductThumb variant={product.thumbnailVariant} />
-              <div className="min-w-0">
-                <p className="truncate text-[13px] font-medium text-[#F0E6D5] transition group-hover:text-[#C6A46A]">
-                  {product.name}
-                </p>
-                <p className="mt-0.5 truncate text-[11px] text-[#B9AA96]">
-                  {product.unitsSold} units ·{' '}
-                  <span className="font-medium text-[#E2D4BE]">
-                    ${product.revenue.toLocaleString()}
-                  </span>
-                </p>
-              </div>
-            </div>
-
-            {/* Right Performance Indicator matching warm check circle & pill button from reference */}
-            <div className="flex shrink-0 items-center gap-2">
-              {product.status === 'rising' ? (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#C6A46A]/35 bg-[#393027] px-2.5 py-1 text-[10px] font-semibold text-[#E8D5B3]">
-                  <TrendingUp className="h-3 w-3 text-[#C6A46A]" />
-                  +{product.trendPct}%
-                </span>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <span className="hidden text-[11px] font-medium text-[#78846F] sm:inline">
-                    +{product.trendPct}%
-                  </span>
-                  <span
-                    title={`Trend +${product.trendPct}%`}
-                    className="flex h-6 w-6 items-center justify-center rounded-full border border-[#C6A46A]/35 bg-[#8E6545]/85 text-[#1B1714] shadow-sm"
-                  >
-                    <Check className="h-3.5 w-3.5 stroke-[2.5]" />
-                  </span>
+      {/* Scrollable Top 10 List styled cleanly to preserve flush bottom height */}
+      <div className="max-h-[268px] flex-1 divide-y divide-[#D2B991]/10 overflow-y-auto px-5 py-2">
+        {!hasItems ? (
+          <EmptyDataState title="No products returned" />
+        ) : mode === 'revenue' ? (
+          topByRevenue.map((item, idx) => {
+            const sharePct = Math.max(8, Math.round((item.revenue / maxRev) * 100));
+            return (
+              <div
+                key={item.product}
+                onClick={onViewAllProducts}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === 'Enter' && onViewAllProducts()}
+                className="group flex cursor-pointer items-center justify-between gap-3 py-2 transition hover:translate-x-0.5"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <CoffeeProductThumb productName={item.product} />
+                  <div className="min-w-0">
+                    <p className="truncate text-[13px] font-medium text-[#F0E6D5] transition group-hover:text-[#C6A46A]">
+                      {item.product}
+                    </p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <div className="h-1 w-20 overflow-hidden rounded-full bg-[#1E1A17]">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#A97951] to-[#C6A46A]"
+                          style={{ width: `${sharePct}%` }}
+                        />
+                      </div>
+                      <span className="text-[10px] text-[#8C7E6C]">#{idx + 1}</span>
+                    </div>
+                  </div>
                 </div>
-              )}
-            </div>
-          </div>
-        ))}
+
+                <span className="shrink-0 text-xs font-semibold text-[#E5D8C3]">
+                  {formatPkrCompact(item.revenue, currency)}
+                </span>
+              </div>
+            );
+          })
+        ) : (
+          topByQuantity.map((item, idx) => {
+            const sharePct = Math.max(8, Math.round((item.quantity_sold / maxQty) * 100));
+            return (
+              <div
+                key={item.product}
+                onClick={onViewAllProducts}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => e.key === 'Enter' && onViewAllProducts()}
+                className="group flex cursor-pointer items-center justify-between gap-3 py-2 transition hover:translate-x-0.5"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  <CoffeeProductThumb productName={item.product} />
+                  <div className="min-w-0">
+                    <p className="truncate text-[13px] font-medium text-[#F0E6D5] transition group-hover:text-[#C6A46A]">
+                      {item.product}
+                    </p>
+                    <div className="mt-1 flex items-center gap-2">
+                      <div className="h-1 w-20 overflow-hidden rounded-full bg-[#1E1A17]">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-[#78846F] to-[#C6A46A]"
+                          style={{ width: `${sharePct}%` }}
+                        />
+                      </div>
+                      <span className="text-[10px] text-[#8C7E6C]">#{idx + 1}</span>
+                    </div>
+                  </div>
+                </div>
+
+                <span className="shrink-0 rounded-full border border-[#D2B991]/20 bg-[#393027] px-2.5 py-0.5 text-[11px] font-semibold text-[#E8D5B3]">
+                  {item.quantity_sold.toLocaleString()}
+                </span>
+              </div>
+            );
+          })
+        )}
       </div>
     </section>
   );

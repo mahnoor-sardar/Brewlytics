@@ -1,0 +1,1398 @@
+{
+  "model_name": "OLS_4_Parsimonious_Weekend_Rolling30_2feat",
+  "algorithm": "Ordinary Least Squares Linear Regression (sklearn.linear_model.LinearRegression)",
+  "target": "revenue",
+  "currency": "PKR",
+  "data_source": "synthetic",
+  "synthetic_disclaimer": "All metrics and forecasts are generated from the synthetic Pakistani caf\u00e9 dataset (100,000 uniformly date-sampled records in 2025) and do not represent real caf\u00e9 demand.",
+  "trained_at_utc": "2026-12-19T18:26:36.702224+00:00",
+  "features": [
+    "is_weekend",
+    "revenue_rolling_mean_30"
+  ],
+  "forbidden_same_day_columns_excluded": [
+    "average_transaction_value",
+    "revenue",
+    "transactions",
+    "units_sold"
+  ],
+  "split_info": {
+    "total_daily_rows": 365,
+    "usable_feature_rows_after_30d_warmup": 335,
+    "feature_date_start": "2025-01-31",
+    "feature_date_end": "2025-12-31",
+    "dev_train_rows": 268,
+    "dev_start": "2025-01-31",
+    "dev_end": "2025-10-25",
+    "holdout_test_rows": 67,
+    "holdout_start": "2025-10-26",
+    "holdout_end": "2025-12-31",
+    "cv_strategy": "5-fold chronological expanding-window TimeSeriesSplit on 80% dev set",
+    "deployment_model_refit_on_all_rows": 335
+  },
+  "eval_model_parameters_80pct_dev": {
+    "intercept": 278231.4886,
+    "coefficients": {
+      "is_weekend": -2555.885038,
+      "revenue_rolling_mean_30": -0.487146
+    }
+  },
+  "deployment_model_parameters_100pct_refit": {
+    "intercept": 243063.594,
+    "coefficients": {
+      "is_weekend": -3316.31919,
+      "revenue_rolling_mean_30": -0.301475
+    }
+  },
+  "temporal_signal_investigation": {
+    "n_daily_records": 365,
+    "daily_revenue_mean_pkr": 186455.07,
+    "daily_revenue_std_pkr": 13211.06,
+    "coefficient_of_variation_pct": 7.09,
+    "white_noise_95pct_autocorr_bound": 0.1026,
+    "autocorrelations": {
+      "lag_1": 0.0458,
+      "lag_2": -0.0565,
+      "lag_7": 0.0889,
+      "lag_14": -0.0643,
+      "lag_28": 0.0509
+    },
+    "significant_autocorrelation_lags": [],
+    "linear_time_trend_slope_pkr_per_day": -12.85,
+    "linear_time_trend_r2": 0.0105,
+    "weekday_mean_pkr": 187220.84,
+    "weekend_mean_pkr": 184533.27,
+    "weekend_vs_weekday_diff_pct": -1.44,
+    "monthly_daily_avg_spread_pct": 5.62,
+    "top_leak_free_feature_correlations": {
+      "day_of_week": -0.1368,
+      "dow_sin": 0.1236,
+      "is_weekend": -0.1148,
+      "revenue_lag_14": -0.0878,
+      "revenue_rolling_std_14": 0.0778,
+      "revenue_lag_7": 0.0761
+    },
+    "diagnosis": "Synthetic transaction dates were uniformly sampled at random across 2025. All lag autocorrelations lie inside the 95% white-noise band, time-trend R^2 is near zero, and weekday/monthly differences are small sampling fluctuations. Consequently, daily revenue behaves as a stationary mean-centered random process with minimal predictable temporal signal."
+  },
+  "cv_model_selection_results": {
+    "OLS_1_Original_9feat": {
+      "cv_train_mean": {
+        "mae": 9550.64,
+        "mse": 145711363.73,
+        "rmse": 11956.08,
+        "r2": 0.1415,
+        "mape_pct": 5.1512
+      },
+      "cv_val_mean": {
+        "mae": 12930.83,
+        "mse": 263996725.54,
+        "rmse": 15760.54,
+        "r2": -0.4259,
+        "mape_pct": 6.8861
+      },
+      "cv_val_rmse_std": 3949.96,
+      "overfit_rmse_gap_pkr": 3804.46,
+      "overfit_rmse_gap_pct": 31.82,
+      "folds": [
+        {
+          "fold": 1,
+          "train_size": 48,
+          "val_size": 44,
+          "val_start": "2025-03-20",
+          "val_end": "2025-05-02",
+          "train_rmse": 8766.9,
+          "val_rmse": 21087.75,
+          "val_r2": -1.4155,
+          "val_mape_pct": 8.9723
+        },
+        {
+          "fold": 2,
+          "train_size": 92,
+          "val_size": 44,
+          "val_start": "2025-05-03",
+          "val_end": "2025-06-15",
+          "train_rmse": 11864.77,
+          "val_rmse": 19627.02,
+          "val_r2": -0.5352,
+          "val_mape_pct": 8.6618
+        },
+        {
+          "fold": 3,
+          "train_size": 136,
+          "val_size": 44,
+          "val_start": "2025-06-16",
+          "val_end": "2025-07-29",
+          "train_rmse": 13185.59,
+          "val_rmse": 12135.77,
+          "val_r2": 0.0473,
+          "val_mape_pct": 5.6834
+        },
+        {
+          "fold": 4,
+          "train_size": 180,
+          "val_size": 44,
+          "val_start": "2025-07-30",
+          "val_end": "2025-09-11",
+          "train_rmse": 12874.56,
+          "val_rmse": 14713.42,
+          "val_r2": -0.2405,
+          "val_mape_pct": 6.5432
+        },
+        {
+          "fold": 5,
+          "train_size": 224,
+          "val_size": 44,
+          "val_start": "2025-09-12",
+          "val_end": "2025-10-25",
+          "train_rmse": 13088.6,
+          "val_rmse": 11238.73,
+          "val_r2": 0.0146,
+          "val_mape_pct": 4.5697
+        }
+      ],
+      "description": "Exact 9-feature set from train_linear_regression_forecast.py",
+      "features": [
+        "day_of_week",
+        "month",
+        "revenue_lag_1",
+        "revenue_lag_7",
+        "revenue_lag_14",
+        "revenue_lag_28",
+        "revenue_rolling_mean_7",
+        "revenue_rolling_mean_14",
+        "revenue_rolling_mean_30"
+      ],
+      "num_features": 9,
+      "vif": {
+        "day_of_week": 1.07,
+        "month": 1.1,
+        "revenue_lag_1": 1.25,
+        "revenue_lag_7": 1.27,
+        "revenue_lag_14": 1.28,
+        "revenue_lag_28": 1.13,
+        "revenue_rolling_mean_7": 3.05,
+        "revenue_rolling_mean_14": 3.58,
+        "revenue_rolling_mean_30": 1.73
+      },
+      "max_vif": 3.58
+    },
+    "OLS_2_Expanded_Cyclical_13feat": {
+      "cv_train_mean": {
+        "mae": 9384.36,
+        "mse": 143135383.26,
+        "rmse": 11836.23,
+        "r2": 0.1584,
+        "mape_pct": 5.0597
+      },
+      "cv_val_mean": {
+        "mae": 12884.37,
+        "mse": 261159209.24,
+        "rmse": 15744.32,
+        "r2": -0.4121,
+        "mape_pct": 6.8768
+      },
+      "cv_val_rmse_std": 3643.55,
+      "overfit_rmse_gap_pkr": 3908.09,
+      "overfit_rmse_gap_pct": 33.02,
+      "folds": [
+        {
+          "fold": 1,
+          "train_size": 48,
+          "val_size": 44,
+          "val_start": "2025-03-20",
+          "val_end": "2025-05-02",
+          "train_rmse": 8486.86,
+          "val_rmse": 20169.01,
+          "val_r2": -1.2096,
+          "val_mape_pct": 8.7104
+        },
+        {
+          "fold": 2,
+          "train_size": 92,
+          "val_size": 44,
+          "val_start": "2025-05-03",
+          "val_end": "2025-06-15",
+          "train_rmse": 11748.25,
+          "val_rmse": 19578.73,
+          "val_r2": -0.5277,
+          "val_mape_pct": 8.5167
+        },
+        {
+          "fold": 3,
+          "train_size": 136,
+          "val_size": 44,
+          "val_start": "2025-06-16",
+          "val_end": "2025-07-29",
+          "train_rmse": 13091.18,
+          "val_rmse": 12875.82,
+          "val_r2": -0.0724,
+          "val_mape_pct": 5.967
+        },
+        {
+          "fold": 4,
+          "train_size": 180,
+          "val_size": 44,
+          "val_start": "2025-07-30",
+          "val_end": "2025-09-11",
+          "train_rmse": 12847.93,
+          "val_rmse": 15209.96,
+          "val_r2": -0.3257,
+          "val_mape_pct": 6.7421
+        },
+        {
+          "fold": 5,
+          "train_size": 224,
+          "val_size": 44,
+          "val_start": "2025-09-12",
+          "val_end": "2025-10-25",
+          "train_rmse": 13006.94,
+          "val_rmse": 10888.1,
+          "val_r2": 0.0751,
+          "val_mape_pct": 4.4477
+        }
+      ],
+      "description": "Expanded OLS with cyclical calendar encodings, weekend flag, and 7-day rolling std",
+      "features": [
+        "dow_sin",
+        "dow_cos",
+        "month_sin",
+        "month_cos",
+        "is_weekend",
+        "revenue_lag_1",
+        "revenue_lag_7",
+        "revenue_lag_14",
+        "revenue_lag_28",
+        "revenue_rolling_mean_7",
+        "revenue_rolling_mean_14",
+        "revenue_rolling_mean_30",
+        "revenue_rolling_std_7"
+      ],
+      "num_features": 13,
+      "vif": {
+        "dow_sin": 2.78,
+        "dow_cos": 1.12,
+        "month_sin": 1.16,
+        "month_cos": 1.4,
+        "is_weekend": 2.88,
+        "revenue_lag_1": 1.27,
+        "revenue_lag_7": 1.27,
+        "revenue_lag_14": 1.29,
+        "revenue_lag_28": 1.13,
+        "revenue_rolling_mean_7": 3.17,
+        "revenue_rolling_mean_14": 3.66,
+        "revenue_rolling_mean_30": 1.86,
+        "revenue_rolling_std_7": 1.22
+      },
+      "max_vif": 3.66
+    },
+    "OLS_3_Compact_Lag_Rolling_3feat": {
+      "cv_train_mean": {
+        "mae": 10123.47,
+        "mse": 160952733.33,
+        "rmse": 12640.59,
+        "r2": 0.0389,
+        "mape_pct": 5.4653
+      },
+      "cv_val_mean": {
+        "mae": 11295.59,
+        "mse": 197205031.37,
+        "rmse": 13891.39,
+        "r2": -0.089,
+        "mape_pct": 6.1054
+      },
+      "cv_val_rmse_std": 2057.73,
+      "overfit_rmse_gap_pkr": 1250.8,
+      "overfit_rmse_gap_pct": 9.9,
+      "folds": [
+        {
+          "fold": 1,
+          "train_size": 48,
+          "val_size": 44,
+          "val_start": "2025-03-20",
+          "val_end": "2025-05-02",
+          "train_rmse": 10718.23,
+          "val_rmse": 13809.37,
+          "val_r2": -0.0358,
+          "val_mape_pct": 5.9055
+        },
+        {
+          "fold": 2,
+          "train_size": 92,
+          "val_size": 44,
+          "val_start": "2025-05-03",
+          "val_end": "2025-06-15",
+          "train_rmse": 12171.13,
+          "val_rmse": 17570.48,
+          "val_r2": -0.2304,
+          "val_mape_pct": 7.923
+        },
+        {
+          "fold": 3,
+          "train_size": 136,
+          "val_size": 44,
+          "val_start": "2025-06-16",
+          "val_end": "2025-07-29",
+          "train_rmse": 13549.45,
+          "val_rmse": 13235.7,
+          "val_r2": -0.1332,
+          "val_mape_pct": 6.2594
+        },
+        {
+          "fold": 4,
+          "train_size": 180,
+          "val_size": 44,
+          "val_start": "2025-07-30",
+          "val_end": "2025-09-11",
+          "train_rmse": 13381.74,
+          "val_rmse": 13619.26,
+          "val_r2": -0.0629,
+          "val_mape_pct": 5.96
+        },
+        {
+          "fold": 5,
+          "train_size": 224,
+          "val_size": 44,
+          "val_start": "2025-09-12",
+          "val_end": "2025-10-25",
+          "train_rmse": 13382.39,
+          "val_rmse": 11222.16,
+          "val_r2": 0.0175,
+          "val_mape_pct": 4.4792
+        }
+      ],
+      "description": "Low-collinearity compact OLS using short/weekly lags and 30-day rolling mean",
+      "features": [
+        "revenue_lag_1",
+        "revenue_lag_7",
+        "revenue_rolling_mean_30"
+      ],
+      "num_features": 3,
+      "vif": {
+        "revenue_lag_1": 1.02,
+        "revenue_lag_7": 1.04,
+        "revenue_rolling_mean_30": 1.04
+      },
+      "max_vif": 1.04
+    },
+    "OLS_4_Parsimonious_Weekend_Rolling30_2feat": {
+      "cv_train_mean": {
+        "mae": 10037.0,
+        "mse": 161232075.66,
+        "rmse": 12652.32,
+        "r2": 0.037,
+        "mape_pct": 5.4201
+      },
+      "cv_val_mean": {
+        "mae": 11244.92,
+        "mse": 195928086.08,
+        "rmse": 13849.53,
+        "r2": -0.083,
+        "mape_pct": 6.0747
+      },
+      "cv_val_rmse_std": 2029.46,
+      "overfit_rmse_gap_pkr": 1197.21,
+      "overfit_rmse_gap_pct": 9.46,
+      "folds": [
+        {
+          "fold": 1,
+          "train_size": 48,
+          "val_size": 44,
+          "val_start": "2025-03-20",
+          "val_end": "2025-05-02",
+          "train_rmse": 10727.02,
+          "val_rmse": 13836.95,
+          "val_r2": -0.04,
+          "val_mape_pct": 5.8577
+        },
+        {
+          "fold": 2,
+          "train_size": 92,
+          "val_size": 44,
+          "val_start": "2025-05-03",
+          "val_end": "2025-06-15",
+          "train_rmse": 12221.59,
+          "val_rmse": 17430.64,
+          "val_r2": -0.2109,
+          "val_mape_pct": 7.7915
+        },
+        {
+          "fold": 3,
+          "train_size": 136,
+          "val_size": 44,
+          "val_start": "2025-06-16",
+          "val_end": "2025-07-29",
+          "train_rmse": 13526.79,
+          "val_rmse": 13365.74,
+          "val_r2": -0.1556,
+          "val_mape_pct": 6.363
+        },
+        {
+          "fold": 4,
+          "train_size": 180,
+          "val_size": 44,
+          "val_start": "2025-07-30",
+          "val_end": "2025-09-11",
+          "train_rmse": 13403.83,
+          "val_rmse": 13485.53,
+          "val_r2": -0.0421,
+          "val_mape_pct": 5.8997
+        },
+        {
+          "fold": 5,
+          "train_size": 224,
+          "val_size": 44,
+          "val_start": "2025-09-12",
+          "val_end": "2025-10-25",
+          "train_rmse": 13382.36,
+          "val_rmse": 11128.77,
+          "val_r2": 0.0337,
+          "val_mape_pct": 4.4616
+        }
+      ],
+      "description": "Parsimonious 2-feature OLS combining weekend indicator and 30-day rolling revenue mean",
+      "features": [
+        "is_weekend",
+        "revenue_rolling_mean_30"
+      ],
+      "num_features": 2,
+      "vif": {
+        "is_weekend": 1.0,
+        "revenue_rolling_mean_30": 1.0
+      },
+      "max_vif": 1.0
+    },
+    "OLS_5_Minimal_Rolling30_1feat": {
+      "cv_train_mean": {
+        "mae": 10166.52,
+        "mse": 162577467.92,
+        "rmse": 12706.25,
+        "r2": 0.0287,
+        "mape_pct": 5.4904
+      },
+      "cv_val_mean": {
+        "mae": 11251.77,
+        "mse": 196095977.36,
+        "rmse": 13855.74,
+        "r2": -0.0845,
+        "mape_pct": 6.0814
+      },
+      "cv_val_rmse_std": 2028.45,
+      "overfit_rmse_gap_pkr": 1149.49,
+      "overfit_rmse_gap_pct": 9.05,
+      "folds": [
+        {
+          "fold": 1,
+          "train_size": 48,
+          "val_size": 44,
+          "val_start": "2025-03-20",
+          "val_end": "2025-05-02",
+          "train_rmse": 10825.1,
+          "val_rmse": 13680.26,
+          "val_r2": -0.0165,
+          "val_mape_pct": 5.8329
+        },
+        {
+          "fold": 2,
+          "train_size": 92,
+          "val_size": 44,
+          "val_start": "2025-05-03",
+          "val_end": "2025-06-15",
+          "train_rmse": 12226.89,
+          "val_rmse": 17520.33,
+          "val_r2": -0.2234,
+          "val_mape_pct": 7.8416
+        },
+        {
+          "fold": 3,
+          "train_size": 136,
+          "val_size": 44,
+          "val_start": "2025-06-16",
+          "val_end": "2025-07-29",
+          "train_rmse": 13596.06,
+          "val_rmse": 13410.25,
+          "val_r2": -0.1633,
+          "val_mape_pct": 6.371
+        },
+        {
+          "fold": 4,
+          "train_size": 180,
+          "val_size": 44,
+          "val_start": "2025-07-30",
+          "val_end": "2025-09-11",
+          "train_rmse": 13465.23,
+          "val_rmse": 13402.24,
+          "val_r2": -0.0293,
+          "val_mape_pct": 5.8182
+        },
+        {
+          "fold": 5,
+          "train_size": 224,
+          "val_size": 44,
+          "val_start": "2025-09-12",
+          "val_end": "2025-10-25",
+          "train_rmse": 13417.99,
+          "val_rmse": 11265.6,
+          "val_r2": 0.0098,
+          "val_mape_pct": 4.5433
+        }
+      ],
+      "description": "Minimal 1-feature OLS using only 30-day lagged rolling revenue mean",
+      "features": [
+        "revenue_rolling_mean_30"
+      ],
+      "num_features": 1,
+      "vif": {
+        "revenue_rolling_mean_30": 1.0
+      },
+      "max_vif": 1.0
+    }
+  },
+  "cv_baseline_results": {
+    "Naive_Previous_Day_Baseline": {
+      "description": "Predicts y_hat(t) = y(t - 1) using previous day's actual revenue",
+      "cv_val_mean": {
+        "mae": 14834.23,
+        "mse": 347126115.91,
+        "rmse": 18402.14,
+        "r2": -0.9085,
+        "mape_pct": 7.9786
+      }
+    },
+    "Historical_Mean_Baseline": {
+      "description": "Predicts constant mean daily revenue of each expanding training fold",
+      "cv_train_mean": {
+        "mae": 10185.26,
+        "mse": 166690683.41,
+        "rmse": 12880.24,
+        "r2": 0.0,
+        "mape_pct": 5.5062
+      },
+      "cv_val_mean": {
+        "mae": 10810.21,
+        "mse": 183991295.4,
+        "rmse": 13485.82,
+        "r2": -0.0333,
+        "mape_pct": 5.7893
+      }
+    }
+  },
+  "selected_model_evaluation": {
+    "dev_train_80pct": {
+      "mae": 10366.77,
+      "mse": 169961940.85,
+      "rmse": 13036.95,
+      "r2": 0.0157,
+      "mape_pct": 5.5829
+    },
+    "expanding_window_cv_validation": {
+      "mae": 11244.92,
+      "mse": 195928086.08,
+      "rmse": 13849.53,
+      "r2": -0.083,
+      "mape_pct": 6.0747
+    },
+    "untouched_holdout_test_20pct": {
+      "mae": 9929.51,
+      "mse": 155018479.31,
+      "rmse": 12450.64,
+      "r2": -0.0496,
+      "mape_pct": 5.5407
+    },
+    "original_9feat_reference_dev_train": {
+      "mae": 10187.19,
+      "mse": 163329665.2,
+      "rmse": 12780.05,
+      "r2": 0.0541,
+      "mape_pct": 5.4866
+    },
+    "original_9feat_reference_holdout": {
+      "mae": 10162.23,
+      "mse": 158744773.93,
+      "rmse": 12599.4,
+      "r2": -0.0749,
+      "mape_pct": 5.6336
+    },
+    "naive_previous_day_baseline_holdout": {
+      "mae": 13532.39,
+      "mse": 295159697.01,
+      "rmse": 17180.21,
+      "r2": -0.9985,
+      "mape_pct": 7.4415
+    },
+    "historical_mean_baseline_holdout": {
+      "mae": 9982.31,
+      "mse": 154803257.03,
+      "rmse": 12442.0,
+      "r2": -0.0482,
+      "mape_pct": 5.537
+    },
+    "residual_diagnostics_holdout": {
+      "mean_residual_pkr": -3897.78,
+      "std_residual_pkr": 11914.04,
+      "min_residual_pkr": -26558.26,
+      "max_residual_pkr": 23867.45,
+      "max_abs_error_pkr": 26558.26,
+      "residual_lag1_autocorr": -0.006,
+      "pct_within_5pct_error": 55.22,
+      "pct_within_10pct_error": 83.58
+    }
+  },
+  "generalization_assessment": {
+    "readiness_status": "experimental_synthetic_baseline_only",
+    "ready_for_real_world_production": false,
+    "beats_naive_previous_day_baseline": true,
+    "beats_historical_mean_baseline": false,
+    "positive_holdout_r2": false,
+    "rmse_improvement_vs_naive_pct": 27.53,
+    "rmse_improvement_vs_historical_mean_pct": -0.07,
+    "overfitting_summary": "Pruning from the original 9 collinear features (CV overfit RMSE gap +31.82%, max VIF 3.58) to OLS_4_Parsimonious_Weekend_Rolling30_2feat (CV overfit gap +9.46%, max VIF 1.0) significantly reduced variance and eliminated multicollinearity.",
+    "underfitting_and_signal_summary": "Even with low variance, both training R^2 (0.0157) and holdout R^2 (-0.0496) remain near zero or negative because the synthetic dataset's transaction dates were uniformly randomized across 2025, creating stationary white noise with almost no learnable temporal trend or seasonality. Thus OLS strongly beats the noisy previous-day naive baseline (~30% lower RMSE), but performs essentially on par with predicting the historical mean \u2014 proving the bottleneck is lack of temporal signal in the synthetic data, not insufficient model complexity."
+  },
+  "rolling_one_day_ahead_holdout": [
+    {
+      "date": "2025-10-26",
+      "day_of_week": "Sunday",
+      "actual_revenue": 157770.0,
+      "predicted_revenue": 184328.26,
+      "naive_previous_day_revenue": 183550.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -26558.26,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-10-27",
+      "day_of_week": "Monday",
+      "actual_revenue": 174420.0,
+      "predicted_revenue": 187340.76,
+      "naive_previous_day_revenue": 157770.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -12920.76,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-10-28",
+      "day_of_week": "Tuesday",
+      "actual_revenue": 197040.0,
+      "predicted_revenue": 187491.61,
+      "naive_previous_day_revenue": 174420.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 9548.39,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-10-29",
+      "day_of_week": "Wednesday",
+      "actual_revenue": 178500.0,
+      "predicted_revenue": 187353.59,
+      "naive_previous_day_revenue": 197040.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -8853.59,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-10-30",
+      "day_of_week": "Thursday",
+      "actual_revenue": 186510.0,
+      "predicted_revenue": 187502.98,
+      "naive_previous_day_revenue": 178500.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -992.98,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-10-31",
+      "day_of_week": "Friday",
+      "actual_revenue": 209990.0,
+      "predicted_revenue": 187499.73,
+      "naive_previous_day_revenue": 186510.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 22490.27,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-01",
+      "day_of_week": "Saturday",
+      "actual_revenue": 163650.0,
+      "predicted_revenue": 184484.14,
+      "naive_previous_day_revenue": 209990.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -20834.14,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-02",
+      "day_of_week": "Sunday",
+      "actual_revenue": 175140.0,
+      "predicted_revenue": 184883.77,
+      "naive_previous_day_revenue": 163650.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -9743.77,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-03",
+      "day_of_week": "Monday",
+      "actual_revenue": 183630.0,
+      "predicted_revenue": 187605.93,
+      "naive_previous_day_revenue": 175140.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -3975.93,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-04",
+      "day_of_week": "Tuesday",
+      "actual_revenue": 189650.0,
+      "predicted_revenue": 187326.47,
+      "naive_previous_day_revenue": 183630.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 2323.53,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-05",
+      "day_of_week": "Wednesday",
+      "actual_revenue": 185900.0,
+      "predicted_revenue": 187652.21,
+      "naive_previous_day_revenue": 189650.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -1752.21,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-06",
+      "day_of_week": "Thursday",
+      "actual_revenue": 186870.0,
+      "predicted_revenue": 187938.81,
+      "naive_previous_day_revenue": 185900.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -1068.81,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-07",
+      "day_of_week": "Friday",
+      "actual_revenue": 182730.0,
+      "predicted_revenue": 188001.49,
+      "naive_previous_day_revenue": 186870.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -5271.49,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-08",
+      "day_of_week": "Saturday",
+      "actual_revenue": 181600.0,
+      "predicted_revenue": 185478.41,
+      "naive_previous_day_revenue": 182730.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -3878.41,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-09",
+      "day_of_week": "Sunday",
+      "actual_revenue": 185960.0,
+      "predicted_revenue": 185762.25,
+      "naive_previous_day_revenue": 181600.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 197.75,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-10",
+      "day_of_week": "Monday",
+      "actual_revenue": 182410.0,
+      "predicted_revenue": 188227.69,
+      "naive_previous_day_revenue": 185960.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -5817.69,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-11",
+      "day_of_week": "Tuesday",
+      "actual_revenue": 188300.0,
+      "predicted_revenue": 188192.62,
+      "naive_previous_day_revenue": 182410.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 107.38,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-12",
+      "day_of_week": "Wednesday",
+      "actual_revenue": 194940.0,
+      "predicted_revenue": 188282.41,
+      "naive_previous_day_revenue": 188300.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 6657.59,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-13",
+      "day_of_week": "Thursday",
+      "actual_revenue": 176390.0,
+      "predicted_revenue": 188234.02,
+      "naive_previous_day_revenue": 194940.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -11844.02,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-14",
+      "day_of_week": "Friday",
+      "actual_revenue": 194200.0,
+      "predicted_revenue": 188186.28,
+      "naive_previous_day_revenue": 176390.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 6013.72,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-15",
+      "day_of_week": "Saturday",
+      "actual_revenue": 191840.0,
+      "predicted_revenue": 185594.84,
+      "naive_previous_day_revenue": 194200.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 6245.16,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-16",
+      "day_of_week": "Sunday",
+      "actual_revenue": 192530.0,
+      "predicted_revenue": 185825.09,
+      "naive_previous_day_revenue": 191840.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 6704.91,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-17",
+      "day_of_week": "Monday",
+      "actual_revenue": 175790.0,
+      "predicted_revenue": 188253.67,
+      "naive_previous_day_revenue": 192530.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -12463.67,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-18",
+      "day_of_week": "Tuesday",
+      "actual_revenue": 163120.0,
+      "predicted_revenue": 188405.99,
+      "naive_previous_day_revenue": 175790.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -25285.99,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-19",
+      "day_of_week": "Wednesday",
+      "actual_revenue": 172250.0,
+      "predicted_revenue": 188872.35,
+      "naive_previous_day_revenue": 163120.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -16622.35,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-20",
+      "day_of_week": "Thursday",
+      "actual_revenue": 189170.0,
+      "predicted_revenue": 189314.84,
+      "naive_previous_day_revenue": 172250.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -144.84,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-21",
+      "day_of_week": "Friday",
+      "actual_revenue": 187730.0,
+      "predicted_revenue": 189310.94,
+      "naive_previous_day_revenue": 189170.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -1580.94,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-22",
+      "day_of_week": "Saturday",
+      "actual_revenue": 175990.0,
+      "predicted_revenue": 186579.68,
+      "naive_previous_day_revenue": 187730.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -10589.68,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-23",
+      "day_of_week": "Sunday",
+      "actual_revenue": 192590.0,
+      "predicted_revenue": 186399.11,
+      "naive_previous_day_revenue": 175990.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 6190.89,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-24",
+      "day_of_week": "Monday",
+      "actual_revenue": 167930.0,
+      "predicted_revenue": 188918.79,
+      "naive_previous_day_revenue": 192590.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -20988.79,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-25",
+      "day_of_week": "Tuesday",
+      "actual_revenue": 182350.0,
+      "predicted_revenue": 189172.43,
+      "naive_previous_day_revenue": 167930.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -6822.43,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-26",
+      "day_of_week": "Wednesday",
+      "actual_revenue": 206380.0,
+      "predicted_revenue": 188773.29,
+      "naive_previous_day_revenue": 182350.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 17606.71,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-27",
+      "day_of_week": "Thursday",
+      "actual_revenue": 162380.0,
+      "predicted_revenue": 188254.32,
+      "naive_previous_day_revenue": 206380.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -25874.32,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-28",
+      "day_of_week": "Friday",
+      "actual_revenue": 167480.0,
+      "predicted_revenue": 188817.14,
+      "naive_previous_day_revenue": 162380.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -21337.14,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-29",
+      "day_of_week": "Saturday",
+      "actual_revenue": 194780.0,
+      "predicted_revenue": 186440.2,
+      "naive_previous_day_revenue": 167480.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 8339.8,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-11-30",
+      "day_of_week": "Sunday",
+      "actual_revenue": 175290.0,
+      "predicted_revenue": 186305.91,
+      "naive_previous_day_revenue": 194780.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -11015.91,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-01",
+      "day_of_week": "Monday",
+      "actual_revenue": 168170.0,
+      "predicted_revenue": 189425.26,
+      "naive_previous_day_revenue": 175290.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -21255.26,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-02",
+      "day_of_week": "Tuesday",
+      "actual_revenue": 193090.0,
+      "predicted_revenue": 189351.86,
+      "naive_previous_day_revenue": 168170.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 3738.14,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-03",
+      "day_of_week": "Wednesday",
+      "actual_revenue": 209690.0,
+      "predicted_revenue": 189060.39,
+      "naive_previous_day_revenue": 193090.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 20629.61,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-04",
+      "day_of_week": "Thursday",
+      "actual_revenue": 174830.0,
+      "predicted_revenue": 188637.22,
+      "naive_previous_day_revenue": 209690.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -13807.22,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-05",
+      "day_of_week": "Friday",
+      "actual_revenue": 182690.0,
+      "predicted_revenue": 188877.87,
+      "naive_previous_day_revenue": 174830.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -6187.87,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-06",
+      "day_of_week": "Saturday",
+      "actual_revenue": 189600.0,
+      "predicted_revenue": 186374.11,
+      "naive_previous_day_revenue": 182690.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 3225.89,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-07",
+      "day_of_week": "Sunday",
+      "actual_revenue": 191480.0,
+      "predicted_revenue": 186329.78,
+      "naive_previous_day_revenue": 189600.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 5150.22,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-08",
+      "day_of_week": "Monday",
+      "actual_revenue": 199490.0,
+      "predicted_revenue": 188743.58,
+      "naive_previous_day_revenue": 191480.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 10746.42,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-09",
+      "day_of_week": "Tuesday",
+      "actual_revenue": 190430.0,
+      "predicted_revenue": 188453.08,
+      "naive_previous_day_revenue": 199490.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 1976.92,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-10",
+      "day_of_week": "Wednesday",
+      "actual_revenue": 179270.0,
+      "predicted_revenue": 188380.49,
+      "naive_previous_day_revenue": 190430.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -9110.49,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-11",
+      "day_of_week": "Thursday",
+      "actual_revenue": 173570.0,
+      "predicted_revenue": 188431.48,
+      "naive_previous_day_revenue": 179270.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -14861.48,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-12",
+      "day_of_week": "Friday",
+      "actual_revenue": 182190.0,
+      "predicted_revenue": 188670.67,
+      "naive_previous_day_revenue": 173570.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -6480.67,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-13",
+      "day_of_week": "Saturday",
+      "actual_revenue": 170010.0,
+      "predicted_revenue": 186321.82,
+      "naive_previous_day_revenue": 182190.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -16311.82,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-14",
+      "day_of_week": "Sunday",
+      "actual_revenue": 169490.0,
+      "predicted_revenue": 186425.42,
+      "naive_previous_day_revenue": 170010.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -16935.42,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-15",
+      "day_of_week": "Monday",
+      "actual_revenue": 213250.0,
+      "predicted_revenue": 189382.55,
+      "naive_previous_day_revenue": 169490.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 23867.45,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-16",
+      "day_of_week": "Tuesday",
+      "actual_revenue": 188430.0,
+      "predicted_revenue": 189034.89,
+      "naive_previous_day_revenue": 213250.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -604.89,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-17",
+      "day_of_week": "Wednesday",
+      "actual_revenue": 194600.0,
+      "predicted_revenue": 189101.47,
+      "naive_previous_day_revenue": 188430.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 5498.53,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-18",
+      "day_of_week": "Thursday",
+      "actual_revenue": 168820.0,
+      "predicted_revenue": 188796.03,
+      "naive_previous_day_revenue": 194600.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -19976.03,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-19",
+      "day_of_week": "Friday",
+      "actual_revenue": 188790.0,
+      "predicted_revenue": 188703.47,
+      "naive_previous_day_revenue": 168820.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 86.53,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-20",
+      "day_of_week": "Saturday",
+      "actual_revenue": 166590.0,
+      "predicted_revenue": 185879.01,
+      "naive_previous_day_revenue": 188790.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -19289.01,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-21",
+      "day_of_week": "Sunday",
+      "actual_revenue": 178340.0,
+      "predicted_revenue": 186245.66,
+      "naive_previous_day_revenue": 166590.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -7905.66,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-22",
+      "day_of_week": "Monday",
+      "actual_revenue": 189300.0,
+      "predicted_revenue": 188954.03,
+      "naive_previous_day_revenue": 178340.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 345.97,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-23",
+      "day_of_week": "Tuesday",
+      "actual_revenue": 200140.0,
+      "predicted_revenue": 188737.9,
+      "naive_previous_day_revenue": 189300.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 11402.1,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-24",
+      "day_of_week": "Wednesday",
+      "actual_revenue": 190630.0,
+      "predicted_revenue": 188615.3,
+      "naive_previous_day_revenue": 200140.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 2014.7,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-25",
+      "day_of_week": "Thursday",
+      "actual_revenue": 191460.0,
+      "predicted_revenue": 188246.69,
+      "naive_previous_day_revenue": 190630.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 3213.31,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-26",
+      "day_of_week": "Friday",
+      "actual_revenue": 205840.0,
+      "predicted_revenue": 188098.76,
+      "naive_previous_day_revenue": 191460.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": 17741.24,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-27",
+      "day_of_week": "Saturday",
+      "actual_revenue": 179680.0,
+      "predicted_revenue": 185551.64,
+      "naive_previous_day_revenue": 205840.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -5871.64,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-28",
+      "day_of_week": "Sunday",
+      "actual_revenue": 170550.0,
+      "predicted_revenue": 185270.72,
+      "naive_previous_day_revenue": 179680.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -14720.72,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-29",
+      "day_of_week": "Monday",
+      "actual_revenue": 173710.0,
+      "predicted_revenue": 187776.76,
+      "naive_previous_day_revenue": 170550.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -14066.76,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-30",
+      "day_of_week": "Tuesday",
+      "actual_revenue": 182470.0,
+      "predicted_revenue": 188118.9,
+      "naive_previous_day_revenue": 173710.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -5648.9,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    },
+    {
+      "date": "2025-12-31",
+      "day_of_week": "Wednesday",
+      "actual_revenue": 184060.0,
+      "predicted_revenue": 188002.3,
+      "naive_previous_day_revenue": 182470.0,
+      "historical_mean_revenue": 186456.38,
+      "residual": -3942.3,
+      "evaluation_type": "rolling_one_day_ahead_holdout"
+    }
+  ],
+  "sample_recursive_7day_forecast": [
+    {
+      "step": 1,
+      "date": "2026-01-01",
+      "day_of_week": "Thursday",
+      "predicted_revenue": 187064.72,
+      "lower_bound_95": 162661.46,
+      "upper_bound_95": 211467.97,
+      "forecast_type": "recursive_multi_day"
+    },
+    {
+      "step": 2,
+      "date": "2026-01-02",
+      "day_of_week": "Friday",
+      "predicted_revenue": 187125.27,
+      "lower_bound_95": 162722.01,
+      "upper_bound_95": 211528.52,
+      "forecast_type": "recursive_multi_day"
+    },
+    {
+      "step": 3,
+      "date": "2026-01-03",
+      "day_of_week": "Saturday",
+      "predicted_revenue": 184035.7,
+      "lower_bound_95": 159632.45,
+      "upper_bound_95": 208438.96,
+      "forecast_type": "recursive_multi_day"
+    },
+    {
+      "step": 4,
+      "date": "2026-01-04",
+      "day_of_week": "Sunday",
+      "predicted_revenue": 183943.19,
+      "lower_bound_95": 159539.94,
+      "upper_bound_95": 208346.45,
+      "forecast_type": "recursive_multi_day"
+    },
+    {
+      "step": 5,
+      "date": "2026-01-05",
+      "day_of_week": "Monday",
+      "predicted_revenue": 187246.92,
+      "lower_bound_95": 162843.66,
+      "upper_bound_95": 211650.17,
+      "forecast_type": "recursive_multi_day"
+    },
+    {
+      "step": 6,
+      "date": "2026-01-06",
+      "day_of_week": "Tuesday",
+      "predicted_revenue": 187270.57,
+      "lower_bound_95": 162867.31,
+      "upper_bound_95": 211673.82,
+      "forecast_type": "recursive_multi_day"
+    },
+    {
+      "step": 7,
+      "date": "2026-01-07",
+      "day_of_week": "Wednesday",
+      "predicted_revenue": 187312.87,
+      "lower_bound_95": 162909.61,
+      "upper_bound_95": 211716.12,
+      "forecast_type": "recursive_multi_day"
+    }
+  ],
+  "artifacts": {
+    "model_joblib": "D:\\brewlytics\\Backend\\models\\linear_regression_revenue_model.joblib",
+    "metadata_json": "D:\\brewlytics\\Backend\\models\\linear_regression_metadata.json",
+    "plots": {
+      "actual_vs_predicted_holdout": "D:\\brewlytics\\Backend\\models\\plots\\actual_vs_predicted_holdout.png",
+      "residuals_diagnostics": "D:\\brewlytics\\Backend\\models\\plots\\residuals_diagnostics.png",
+      "model_comparison_cv": "D:\\brewlytics\\Backend\\models\\plots\\model_comparison_cv.png",
+      "recursive_multiday_forecast": "D:\\brewlytics\\Backend\\models\\plots\\recursive_multiday_forecast.png"
+    }
+  }
+}

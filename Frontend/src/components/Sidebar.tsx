@@ -1,8 +1,8 @@
 import React from 'react';
 import {
   BarChart3,
-  Coffee,
   Home,
+  MapPin,
   Package,
   Settings,
   Sparkles,
@@ -20,11 +20,11 @@ const NAV_ITEMS: Array<{
   icon: React.ComponentType<{ className?: string }>;
 }> = [
   { id: 'overview', label: 'Overview', icon: Home },
-  { id: 'products', label: 'Products', icon: Package },
-  { id: 'analytics', label: 'Sales Analytics', icon: BarChart3 },
-  { id: 'forecasting', label: 'Forecasting', icon: Sparkles },
-  { id: 'branches', label: 'Branch Performance', icon: Coffee },
-  { id: 'settings', label: 'Settings', icon: Settings },
+  { id: 'products', label: 'Products & Categories', icon: Package },
+  { id: 'analytics', label: 'Sales & Hourly', icon: BarChart3 },
+  { id: 'forecasting', label: 'Forecasting & Weekly', icon: Sparkles },
+  { id: 'branches', label: 'City Locations', icon: MapPin },
+  { id: 'settings', label: 'API & Settings', icon: Settings },
 ];
 
 export const Sidebar: React.FC<SidebarProps> = ({ activeNav, onSelectNav }) => {
