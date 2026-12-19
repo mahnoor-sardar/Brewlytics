@@ -20,11 +20,10 @@ import pandas as pd
 from ml.features import build_single_day_features
 
 BACKEND_DIR = Path(__file__).resolve().parent.parent
-BASE_DIR = BACKEND_DIR.parent
 
 MODEL_PATH = BACKEND_DIR / "models" / "linear_regression_revenue_model.joblib"
 METADATA_PATH = BACKEND_DIR / "models" / "linear_regression_metadata.json"
-DAILY_ML_FILE = BASE_DIR / "Dataset" / "processed" / "daily_sales_ml.csv"
+DAILY_ML_FILE = BACKEND_DIR / "data" / "daily_sales_ml.csv"
 
 
 class RevenueForecaster:
