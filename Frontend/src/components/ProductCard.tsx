@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { formatPkrCompact } from '../utils/formatters';
 import { EmptyDataState } from './StateFeedback';
 import type { ProductQuantityItem, ProductRevenueItem } from '../types';
@@ -10,22 +10,29 @@ interface ProductCardProps {
   onViewAllProducts: () => void;
 }
 
+const PUBLIC_BASE = import.meta.env.BASE_URL.endsWith('/')
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
+
+const resolveProductImage = (filename: string): string =>
+  `${PUBLIC_BASE}images/products/${filename}`;
+
 /**
  * Maps each real API product name to its dedicated studio product photograph.
  * Every product has its own unique photograph stored locally in /public/images/products/.
  */
 const PRODUCT_IMAGE_MAP: Record<string, string> = {
-  latte: '/images/products/latte.jpg',
-  cappuccino: '/images/products/cappuccino.jpg',
-  'iced latte': '/images/products/iced-latte.jpg',
-  'cold coffee': '/images/products/cold-coffee.jpg',
-  mocha: '/images/products/mocha.jpg',
-  americano: '/images/products/americano.jpg',
-  'doodh patti': '/images/products/doodh-patti.jpg',
-  'chicken sandwich': '/images/products/chicken-sandwich.jpg',
-  'karak chai': '/images/products/karak-chai.jpg',
-  'chocolate brownie': '/images/products/chocolate-brownie.jpg',
-  croissant: '/images/products/croissant.jpg',
+  latte: resolveProductImage('latte.jpg'),
+  cappuccino: resolveProductImage('cappuccino.jpg'),
+  'iced latte': resolveProductImage('iced-latte.jpg'),
+  'cold coffee': resolveProductImage('cold-coffee.jpg'),
+  mocha: resolveProductImage('mocha.jpg'),
+  americano: resolveProductImage('americano.jpg'),
+  'doodh patti': resolveProductImage('doodh-patti.jpg'),
+  'chicken sandwich': resolveProductImage('chicken-sandwich.jpg'),
+  'karak chai': resolveProductImage('karak-chai.jpg'),
+  'chocolate brownie': resolveProductImage('chocolate-brownie.jpg'),
+  croissant: resolveProductImage('croissant.jpg'),
 };
 
 function getProductInitials(name: string): string {
@@ -41,9 +48,13 @@ function getProductInitials(name: string): string {
  * with graceful monogram fallback if an image fails to load.
  */
 export const CoffeeProductThumb: React.FC<{ productName: string }> = ({ productName }) => {
-  const [imgFailed, setImgFailed] = useState(false);
-  const normalized = productName.trim().toLowerCase();
+  const normalized = productName.trim().toLowerCase().replace(/\s+/g, ' ');
   const imageSrc = PRODUCT_IMAGE_MAP[normalized];
+  const [imgFailed, setImgFailed] = useState(false);
+
+  useEffect(() => {
+    setImgFailed(false);
+  }, [imageSrc]);
 
   return (
     <div className="relative h-11 w-11 shrink-0 overflow-hidden rounded-xl border border-[#D2B991]/28 bg-[#1B1714] shadow-[0_6px_14px_-6px_rgba(0,0,0,0.85)]">
@@ -52,7 +63,6 @@ export const CoffeeProductThumb: React.FC<{ productName: string }> = ({ productN
           <img
             src={imageSrc}
             alt={productName}
-            loading="lazy"
             decoding="async"
             onError={() => setImgFailed(true)}
             className="h-full w-full object-cover object-center transition-transform duration-300 group-hover:scale-105"
@@ -131,7 +141,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             const sharePct = Math.max(8, Math.round((item.revenue / maxRev) * 100));
             return (
               <div
-                key={item.product}
+                key={`rev-${item.product}`}
                 onClick={onViewAllProducts}
                 role="button"
                 tabIndex={0}
@@ -167,7 +177,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
             const sharePct = Math.max(8, Math.round((item.quantity_sold / maxQty) * 100));
             return (
               <div
-                key={item.product}
+                key={`qty-${item.product}`}
                 onClick={onViewAllProducts}
                 role="button"
                 tabIndex={0}

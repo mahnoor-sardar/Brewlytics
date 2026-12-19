@@ -20,7 +20,9 @@ app.add_middleware(
     CORSMiddleware,
     allow_origins=[
         "http://localhost:5173",
-        "http://127.0.0.1:5173"
+        "http://127.0.0.1:5173",
+        "http://localhost:5174",
+        "http://127.0.0.1:5174",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -32,12 +34,11 @@ app.add_middleware(
 # 2. LOAD SYNTHETIC DATASET
 # ==========================================
 
-BASE_DIR = Path(__file__).resolve().parent.parent
+BACKEND_DIR = Path(__file__).resolve().parent
 
 DATA_FILE = (
-    BASE_DIR
-    / "Dataset"
-    / "synthetic"
+    BACKEND_DIR
+    / "data"
     / "pakistani_cafe_sales_synthetic.csv"
 )
 
